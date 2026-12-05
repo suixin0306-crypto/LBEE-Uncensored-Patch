@@ -1,6 +1,6 @@
-﻿﻿# LBEE Uncensored H-Scene Patch v1.7.5 - SHA256
+﻿# LBEE Uncensored H-Scene Patch v1.7.6 - SHA256
 
-3B8B68BE185E0D7CC61DE21EC1345855C5B9B6B29497B4587E5C03830C9CEB9A  LBEE_Uncensored_Patch_v1.7.5_setup.exe
+570064BA249594A96495995AD65F0F6D08BEA40348B4B06F920EC1082E5AC4C6  LBEE_Uncensored_Patch_v1.7.6_setup.exe
 
-# 大小 1,029,779,213 字节（0.959 GB）
-# v1.7.5 内容与 v1.7.4 完全一致，仅修复安装器（Steam 库残留失效目录导致报错退出）
+# 大小 1,029,782,278 字节（0.959 GB）
+# v1.7.6：库特线 H1→H2 闪光修复 + テヴア 译名修正 + 安装器存档备份路径提示
