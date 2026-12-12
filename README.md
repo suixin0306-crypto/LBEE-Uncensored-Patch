@@ -1,7 +1,7 @@
 # Steam Deck / Linux 安装器（分支：steam-deck）
 
 > ⚠️ **这个分支只给 Steam Deck 用。**
-> Windows 用户请回 [main 分支](https://github.com/suixin0306-crypto/LBEE-Uncensored-Patch) 下载 `LBEE_Uncensored_Patch_v1.7.4_setup.exe` 双击安装，**不需要**这里的东西。
+> Windows 用户请回 [main 分支](https://github.com/suixin0306-crypto/LBEE-Uncensored-Patch) 下载 `LBEE_Uncensored_Patch_v1.7.6_setup.exe` 双击安装，**不需要**这里的东西。
 
 ## 解决什么问题
 
@@ -15,7 +15,7 @@ Steam Deck 的 Proton 兼容层（俗称模拟器）不自带 PowerShell，内�
 
 1. 下载本分支：Code → Download ZIP（或 clone 后 `git checkout steam-deck`）
 2. 解压，得到 `lbee_deck_install.py` 和 `安装.sh`
-3. 把它们和 `LBEE_Uncensored_Patch_v1.7.4_setup.exe` 放在同一目录
+3. 把它们和 `LBEE_Uncensored_Patch_v1.7.6_setup.exe` 放在同一目录
 4. 桌面模式打开 Konsole：
 
 ```bash

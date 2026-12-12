@@ -40,7 +40,12 @@ TRAILER_SIZE = 20
 VANILLA_FONT_SHA = "520F9C0E22EDC176E6C62D3CB460CD2C81174E7091F50FB24A85996D4CF9BD9C"
 ZH_FONT_SHA = "3FFF3BB234B3954FB6A4F78CB12CAA8955326AA5B83E296E3292C447ADDFCD04"
 NEW_DSOUND_SHA = "14227E93991A69D832CF268FCA9D2E2811E594F16168EFFF2C330F0595A8F95C"
-OURS_SCRIPT_SHA = "CA361B814FA400871E9298CA240EA65175539DA9840EEC688503338FB002BAFE"
+# 历史上发布过的 SCRIPT.PAK 哈希，命中任意一个都算「已安装本补丁」。
+# 自检不依赖这张表：安装完成后的校验是「已写入的文件」对比「安装包里的原件」。
+OURS_SCRIPT_SHAS = (
+    "CA361B814FA400871E9298CA240EA65175539DA9840EEC688503338FB002BAFE",  # v1.7.4
+    "96EAC18C730013299994CB88B35A3F6AD36633670A72AC2A4BDA8A99F81D7CFF",  # v1.7.6
+)
 
 ORIGINAL_EXE_SIZE = 5208944
 VOICE0_VANILLA_COUNT = 41266
@@ -132,6 +137,19 @@ def sha256_file(path, progress_label=None):
             h.update(b)
             if pg:
                 pg.add(len(b))
+    return h.hexdigest().upper()
+
+
+def sha256_zip_entry(zf, name):
+    """ZIP 条目内容的 SHA256（大写十六进制），用于和已写入的文件比对。"""
+    info = zf.getinfo(name)
+    h = hashlib.sha256()
+    with zf.open(info) as f:
+        while True:
+            b = f.read(CHUNK)
+            if not b:
+                break
+            h.update(b)
     return h.hexdigest().upper()
 
 
@@ -717,7 +735,7 @@ def read_state(game):
         "exe_size": (game / "LITBUS_WIN32.exe").stat().st_size if (game / "LITBUS_WIN32.exe").is_file() else 0,
     }
     st["chinese_ok"] = st["font_sha"] == ZH_FONT_SHA
-    st["ours"] = st["script_sha"] == OURS_SCRIPT_SHA
+    st["ours"] = st["script_sha"] in OURS_SCRIPT_SHAS
     return st
 
 
@@ -726,7 +744,7 @@ def show_state(st):
     say(f"  主程序   : {'原版' if st['exe_size'] == ORIGINAL_EXE_SIZE else '非原版/未知'} "
         f"({st['exe_size']:,} B, 原版应为 {ORIGINAL_EXE_SIZE:,} B)")
     say(f"  汉化字体 : {'已装 (FONT.PAK 正确)' if st['chinese_ok'] else '未装 / 不完整'}")
-    say(f"  H 内容   : {'已装 (SCRIPT.PAK 匹配 v1.7.4)' if st['ours'] else '未装'}")
+    say(f"  H 内容   : {'已装' if st['ours'] else '未装'}")
     vc = st["voice_count"]
     if vc == VOICE0_MERGED_COUNT:
         say(f"  语音     : 已合并 ({vc} 条)")
@@ -920,12 +938,15 @@ def install(args):
             except OSError:
                 pass
 
+    # 自检要和「安装包里的原件」比，所以必须在 close 之前算出来
+    expected_script_sha = sha256_zip_entry(zf, "files/SCRIPT.PAK")
     zf.close()
 
     # ---- 收尾自检：和 Windows 安装器同样的 4 项校验
     hdr("安装完成 · 自检")
     checks = [
-        ("files/SCRIPT.PAK（H 内容）", sha256_file(files / "SCRIPT.PAK") == OURS_SCRIPT_SHA),
+        ("files/SCRIPT.PAK（H 内容）",
+         sha256_file(files / "SCRIPT.PAK") == expected_script_sha),
         ("files/FONT.PAK（汉化字体）", sha256_file(files / "FONT.PAK") == ZH_FONT_SHA),
         ("dsound.dll（兼容层）", (game / "dsound.dll").is_file()
          and sha256_file(game / "dsound.dll") == NEW_DSOUND_SHA),
