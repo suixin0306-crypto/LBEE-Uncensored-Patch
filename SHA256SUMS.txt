@@ -1,6 +1,6 @@
-﻿# LBEE Uncensored H-Scene Patch v1.7.6 - SHA256
+﻿# LBEE Uncensored H-Scene Patch v1.7.7 - SHA256
 
-570064BA249594A96495995AD65F0F6D08BEA40348B4B06F920EC1082E5AC4C6  LBEE_Uncensored_Patch_v1.7.6_setup.exe
+9649FEDAB5B1588E91451C56AFCA81C11E10F99E7AFBC1B3CC978CE459D0459F  LBEE_Uncensored_Patch_v1.7.7_setup.exe
 
-# 大小 1,029,782,278 字节（0.959 GB）
-# v1.7.6：库特线 H1→H2 闪光修复 + テヴア 译名修正 + 安装器存档备份路径提示
+# 大小 1,029,782,276 字节（0.959 GB）
+# v1.7.7：紧急修复 v1.7.6 跳转错误导致的库特线选项消失
